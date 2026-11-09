@@ -41,6 +41,10 @@ dagger -m github.com/smol-machines/dagger-smolvm call health
 
 ### Network egress filtering
 
+Hostname filtering needs smolvm v1.3.4 or later. Older servers ignore the host list.
+
+The host list also covers the image pull, which runs inside the VM, so `exec` and `run` with an image need the registry's hosts on the list. For Docker Hub these are `index.docker.io`, `registry-1.docker.io`, `auth.docker.io` and `production.cloudfront.docker.com`.
+
 ```bash
 # Only allow requests to OpenAI and Anthropic APIs
 dagger -m github.com/smol-machines/dagger-smolvm call \
