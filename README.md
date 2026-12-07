@@ -16,11 +16,15 @@ dagger install github.com/smol-machines/dagger-smolvm
 
 ## Prerequisites
 
-[smolvm](https://github.com/smol-machines/smolvm) installed and the API server running:
+[smolvm](https://github.com/smol-machines/smolvm) installed and the API server listening on the host's port 8080, where the module looks for it by default (`http://host.docker.internal:8080`):
 
 ```bash
-smolvm serve start
+smolvm serve start -l 127.0.0.1:8080 --cors-origin http://host.docker.internal:8080
 ```
+
+Without `-l`, `smolvm serve start` listens on a Unix socket, which the Dagger engine cannot reach. A loopback listener answers only to `localhost`, an IP address or a `--cors-origin` host, so the module's `host.docker.internal` needs that flag.
+
+Where the engine cannot reach the host's loopback (Docker Engine on Linux, for one), listen on an address it can reach and pass that URL to the module with `call --server-url`. smolvm serves a non-loopback address only with mutual TLS or `--insecure-no-auth`, and the module sends no client certificate, so this takes `--insecure-no-auth`: anyone who can reach that address can then create machines and run commands in them.
 
 ## Usage
 

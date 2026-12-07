@@ -4,7 +4,8 @@
 // built-in network egress filtering by hostname and CIDR.
 //
 // Prerequisites: a smolvm API server must be reachable from the Dagger engine.
-// Start one with `smolvm serve start` on the host machine.
+// Start one on the host machine with
+// `smolvm serve start -l 127.0.0.1:8080 --cors-origin http://host.docker.internal:8080`.
 package main
 
 import (
