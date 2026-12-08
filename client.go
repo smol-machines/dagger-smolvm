@@ -70,12 +70,11 @@ type EnvKV struct {
 
 // MachineInfoResp is the machine status returned by create/start/stop/get.
 type MachineInfoResp struct {
-	Name      string `json:"name"`
-	State     string `json:"state"`
-	Cpus      int    `json:"cpus"`
-	MemoryMB  int    `json:"memoryMb"`
-	Network   bool   `json:"network"`
-	CreatedAt string `json:"createdAt"`
+	Name     string `json:"name"`
+	State    string `json:"state"`
+	Cpus     int    `json:"cpus"`
+	MemoryMB int    `json:"memoryMb"`
+	Network  bool   `json:"network"`
 }
 
 // ExecResp is the result of running a command.
